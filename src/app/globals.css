@@ -1,0 +1,57 @@
+@import "tailwindcss";
+
+@theme {
+  /* Palette drawn from the Bestie wall: blush plaster, terracotta, gold leaf + logo ruby */
+  --color-blush-50: #fcf8f5;
+  --color-blush-100: #f6ece6;
+  --color-blush-200: #ecdbd0;
+  --color-blush-300: #dfc4b4;
+  --color-terra-400: #c98067;
+  --color-terra-500: #b4664c;
+  --color-terra-600: #9b5039;
+  --color-terra-700: #7d3e2b;
+  --color-gold-300: #e2cc8f;
+  --color-gold-400: #d2b46a;
+  --color-gold-500: #bf9b4a;
+  --color-gold-600: #9c7c32;
+  --color-ruby-500: #c81e26;
+  --color-ruby-600: #a50f16;
+  --color-ruby-700: #800b11;
+  --color-ink: #2a1a14;
+  --color-ink-soft: #6b5148;
+
+  --font-display: var(--font-cormorant), "Cormorant Garamond", Georgia, serif;
+  --font-sans: var(--font-jost), "Jost", system-ui, sans-serif;
+
+  --animate-marquee: marquee 38s linear infinite;
+  --animate-fade-up: fade-up .6s cubic-bezier(.2,.7,.2,1) both;
+
+  @keyframes marquee { from { transform: translateX(0) } to { transform: translateX(-50%) } }
+  @keyframes fade-up { from { opacity: 0; transform: translateY(14px) } to { opacity: 1; transform: none } }
+}
+
+@layer base {
+  html { -webkit-tap-highlight-color: transparent; scroll-behavior: smooth; }
+  body { @apply bg-blush-50 text-ink font-sans antialiased; }
+  ::selection { @apply bg-terra-500 text-white; }
+  :focus-visible { @apply outline-2 outline-offset-2 outline-terra-500; }
+  input, select, textarea { font-size: 16px; } /* stop iOS zoom */
+}
+
+@utility container-x { @apply mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8; }
+@utility btn { @apply inline-flex items-center justify-center gap-2 rounded-full px-6 py-3 text-sm font-medium tracking-wide transition disabled:cursor-not-allowed disabled:opacity-50; }
+@utility btn-primary { @apply btn bg-ruby-600 text-white hover:bg-ruby-700 shadow-sm shadow-ruby-700/10; }
+@utility btn-terra { @apply btn bg-terra-500 text-white hover:bg-terra-600; }
+@utility btn-outline { @apply btn border border-ink/15 bg-white/60 text-ink hover:border-terra-500 hover:text-terra-600; }
+@utility btn-gold { @apply btn bg-gold-500 text-white hover:bg-gold-600; }
+@utility input { @apply w-full rounded-xl border border-blush-300 bg-white px-4 py-3 text-ink placeholder:text-ink-soft/60 outline-none transition focus:border-terra-500 focus:ring-2 focus:ring-terra-500/20; }
+@utility label { @apply mb-1.5 block text-xs font-medium uppercase tracking-wider text-ink-soft; }
+@utility card { @apply rounded-2xl border border-blush-200 bg-white; }
+@utility eyebrow { @apply text-[11px] font-medium uppercase tracking-[.25em] text-terra-600; }
+@utility h-display { @apply font-display font-semibold leading-[1.05] tracking-tight; }
+@utility gold-rule { @apply h-px w-16 bg-gradient-to-r from-transparent via-gold-500 to-transparent; }
+@utility texture { background-image: linear-gradient(rgba(252,248,245,.68), rgba(252,248,245,.68)), url(/brand/texture.jpg); background-size: cover; background-position: center; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: .01ms !important; transition-duration: .01ms !important; }
+}
